@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currency Value Check</title>
+</head>
+
+<body>
+
+    <h1>Currency Value Check</h1>
+    <main>
+        <div class="inputs">
+            <h2>Rupee Value</h2>
+            <input type="text" placeholder="Enter Currency" id="localCurrency" list="listOne">
+            <datalist id="listOne">
+                <option value="USD">US Dollar ($)</option>
+                <option value="EUR">Euro (€)</option>
+                <option value="GBP">British Pound Sterling (£)</option>
+                <option value="JPY">Japanese Yen (¥)</option>
+                <option value="AUD">Australian Dollar (A$)</option>
+                <option value="CAD">Canadian Dollar (C$)</option>
+                <option value="CNY">Chinese Yuan (¥)</option>
+                <option value="NZD">NZ Dollar (NZ$)</option>
+                <option value="KRW">South Korean Won (₩)</option>
+                <option value="AED">UAE (د.إ/Dhs)</option>
+                <option value="KWD">Kuwait (ك/KD)</option>
+            </datalist>
+            <button id="localCurrencySubmit">Submit</button>
+            <h2 id="localCurrencyResult"></h2>
+        </div>
+        <div class="inputs">
+            <h2>Other Currency Value</h2>
+            <input type="text" placeholder="Enter Currency" id="dynamicCurrencyOne" list="listTwo">
+            <datalist id="listTwo">
+                <option value="USD">US Dollar ($)</option>
+                <option value="EUR">Euro (€)</option>
+                <option value="GBP">British Pound Sterling (£)</option>
+                <option value="JPY">Japanese Yen (¥)</option>
+                <option value="AUD">Australian Dollar (A$)</option>
+                <option value="CAD">Canadian Dollar (C$)</option>
+                <option value="CNY">Chinese Yuan (¥)</option>
+                <option value="NZD">NZ Dollar (NZ$)</option>
+                <option value="KRW">South Korean Won (₩)</option>
+                <option value="AED">UAE (د.إ/Dhs)</option>
+                <option value="KWD">Kuwait (ك/KD)</option>
+            </datalist>
+            <input type="text" placeholder="Enter Currency" id="dynamicCurrencyTwo" list="listThree">
+            <datalist id="listThree">
+                <option value="USD">US Dollar ($)</option>
+                <option value="EUR">Euro (€)</option>
+                <option value="GBP">British Pound Sterling (£)</option>
+                <option value="JPY">Japanese Yen (¥)</option>
+                <option value="AUD">Australian Dollar (A$)</option>
+                <option value="CAD">Canadian Dollar (C$)</option>
+                <option value="CNY">Chinese Yuan (¥)</option>
+                <option value="NZD">NZ Dollar (NZ$)</option>
+                <option value="KRW">South Korean Won (₩)</option>
+                <option value="AED">UAE (د.إ/Dhs)</option>
+                <option value="KWD">Kuwait (ك/KD)</option>
+            </datalist>
+            <button id="dynamicCurrencySubmit">Submit</button>
+            <p id="dynamicCurrencyResult"></p>
+        </div>
+
+    </main>
+</body>
+
+</html>
