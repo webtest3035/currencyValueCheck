@@ -6,6 +6,7 @@ const dynamicCurrencyOne = document.getElementById("dynamicCurrencyOne");
 const dynamicCurrencyTwo = document.getElementById("dynamicCurrencyTwo");
 const dynamicCurrencySubmit = document.getElementById("dynamicCurrencySubmit");
 let dynamicCurrencyResult = document.getElementById("dynamicCurrencyResult");
+const loading = document.getElementById("loading");
 
 localCurrencySubmit.addEventListener("click", async () => {
 
@@ -18,12 +19,20 @@ localCurrencySubmit.addEventListener("click", async () => {
         return;
     }
 
+    showLoading();
+
     try {
 
         const response = await fetch(`https://fxapi.app/api/${input}/inr.json`);
 
-        if (!response.ok) {
-            throw new Error("Could Not Fetch Data");
+        if (response.status === 404) {
+            alert("Not found");
+            return;
+        }
+
+        if (response.status === 500) {
+            alert("Server error");
+            return;
         }
 
         let data = await response.json();
@@ -35,8 +44,10 @@ localCurrencySubmit.addEventListener("click", async () => {
 
     catch (error) {
         console.error(error);
-        alert("Not Found !");
-        return;
+    }
+
+    finally {
+        hideLoading();
     }
 
 });
@@ -60,12 +71,21 @@ dynamicCurrencySubmit.addEventListener("click", async () => {
         return;
     }
 
+    showLoading();
+
     try {
         const response = await fetch(`https://fxapi.app/api/${inputOne}/${inputTwo}.json`);
 
-        if (!response.ok) {
-            throw new Error("COULD NOT FETCH DATA !");
+        if (response.status === 404) {
+            alert("Not found");
+            return;
         }
+
+        if (response.status === 500) {
+            alert("Server error");
+            return;
+        }
+
         let data = await response.json();
 
         let convert = data.rate;
@@ -74,8 +94,19 @@ dynamicCurrencySubmit.addEventListener("click", async () => {
     }
     catch (error) {
         console.error(error);
-        alert("Not Found !");
-        return;
+    }
+
+    finally {
+        hideLoading();
     }
 
 });
+
+
+function showLoading() {
+    loading.style.display = "block";
+}
+
+function hideLoading() {
+    loading.style.display = "none";
+}
