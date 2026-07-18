@@ -7,3 +7,5 @@ Features :- Check INR value and any other currency value
 Open The Project :- https://webtest3035.github.io/currencyValueCheck/
 
 Language Used :- HTML, CSS, JavaScript
+
+![Home Page](img/Currency-Value-Check.png)
